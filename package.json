@@ -1,0 +1,9 @@
+{
+  "name": "mutiara-connect",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node tools/check.mjs",
+    "test": "node tools/test.mjs"
+  }
+}
