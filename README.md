@@ -36,7 +36,7 @@ Sky blue navigation and primary actions, white content panels, and yellow notice
 
 ## Code size
 
-The runtime HTML, CSS and JavaScript total 1397 physical lines, including blank lines and comments. Test tools add 248 lines; package.json and .gitignore add 15, for 1660 lines including tools and configuration. See [the file-by-file count](docs/CODE_SIZE.md) for the counting scope. CSS uses one component rule per line; repeated screen elements share escaped templates in src/ui/view.js.
+The runtime HTML, CSS and JavaScript total 1416 physical lines, including blank lines and comments. Test tools add 248 lines; package.json and .gitignore add 15, for 1679 lines including tools and configuration. See [the file-by-file count](docs/CODE_SIZE.md) for the counting scope. CSS uses one component rule per line; repeated screen elements share escaped templates in src/ui/view.js.
 
 ## Checks
 
@@ -67,10 +67,6 @@ The module check excludes main.js because it requires a browser. Functional test
 | .gitignore | Keeps local dependencies, environment files and logs out of Git. |
 
 Keep working files under src/, checks under tools/, and supporting material under docs/. Temporary files and previous releases do not belong in the project folder.
-
-## Map configuration
-
-The GitHub copy leaves googleMapsKey empty in src/config/app.js. Add your own browser-restricted Google Maps key locally to load the interactive map. The traffic list works without a key.
 
 ## Limits
 
