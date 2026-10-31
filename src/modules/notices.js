@@ -46,11 +46,11 @@ export function createNotices(ctx) {
       const list = filterNotices(base, s.subscriptions, filters), selected = list.find(n => n.id === s.selectedNoticeId);
       const showOwner = s.role !== ROLES.RESIDENT, canFollow = s.role !== ROLES.GOV;
       const cards = list.map(n => html`<article class="notice${n.id === selected?.id ? ' is-selected' : ''}">
-        <p class="eyebrow">${status(n.status)} · ${n.id}</p><h2>${n.title}</h2>
-        <p><strong>Area:</strong> ${n.area}<br><strong>Schedule:</strong> ${n.startDate} to ${n.endDate}</p>
-        ${showOwner ? html`<p class="muted">Contractor: ${ownerName(n.ownerId)}</p>${n.pdfReport?.name ? html`<p class="muted">${n.pdfReport.name}</p>` : ''}<p class="status-note">${STATUS_NOTE[n.status] || n.status}</p>` : ''}
-        <div class="notice-actions"><button data-notice="${n.id}">View Details</button>
-        ${canFollow ? html`<button class="ghost" data-subscribe="${n.id}">${s.subscriptions.includes(n.id) ? 'Following ✓' : 'Follow Corridor'}</button>` : ''}</div></article>`);
+        <div class="notice-main"><h2>${n.title}</h2>
+        <p><strong>Area:</strong> ${n.area} · <strong>Schedule:</strong> ${n.startDate} to ${n.endDate}</p>
+        ${showOwner ? html`<p class="muted">Contractor: ${ownerName(n.ownerId)}</p>${n.pdfReport?.name ? html`<p class="muted">${n.pdfReport.name}</p>` : ''}<p class="status-note">${STATUS_NOTE[n.status] || n.status}</p>` : ''}</div>
+        <div class="notice-side"><p class="notice-meta">${status(n.status)} <span>${n.id}</span></p><div class="notice-actions"><button class="primary" data-notice="${n.id}">View Details</button>
+        ${canFollow ? html`<button class="ghost" data-subscribe="${n.id}">${s.subscriptions.includes(n.id) ? 'Following ✓' : 'Follow Corridor'}</button>` : ''}</div></div></article>`);
       const details = selected ? html`<article class="card detail" tabindex="-1">
         <div class="detail-head"><h2>${selected.title}</h2>${status(selected.status)}</div><dl>
         ${[['Reference ID', selected.id], ['Corridor Area', selected.area], ['Schedule Window', `${selected.startDate} to ${selected.endDate}`], ['Traffic Impact', selected.impact], ['Travel Advisory', selected.advice],

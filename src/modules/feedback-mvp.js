@@ -48,11 +48,12 @@ export function createFeedbackMvp(ctx) {
         ${canHandle ? html`<div class="review-actions"><label>Workflow Status<select data-fb-status="${f.id}">${options(FEEDBACK_STATUSES, f.status)}</select></label>
           <label>Official Response<textarea data-fb-reply="${f.id}" rows="2" maxlength="400" placeholder="Enter official mitigation or response for community users...">${f.reply || ''}</textarea></label>
           <div><button class="primary" data-update-fb="${f.id}">Save Status &amp; Reply</button></div></div>` : ''}</article>`);
+      const recordsPanel = panel(isGov ? `Shared Demo Feedback Queue (${records.length} of ${s.feedbacks.length})` : `Shared Demo Feedback Records (${records.length})`, html`${filters}${records.length ? rows : empty('No feedback tickets match the selected filters.')}`);
       host.innerHTML = html`${heading(isGov ? 'Public Feedback Handling' : 'Community Feedback & Tracking', isGov
         ? 'Review feedback, update its status and save an official response.'
         : 'Report traffic, access or noise concerns and track official responses.')}
         <p class="demo-note" role="note">Shared demo feedback records: sample and submitted tickets are shared by all demo roles in this browser. This is not a private list of your own feedback. Records are not synchronized across browsers or devices.</p>
-        ${message.render()}${form}${panel(isGov ? `Shared Demo Feedback Queue (${records.length} of ${s.feedbacks.length})` : `Shared Demo Feedback Records (${records.length})`, html`${filters}${records.length ? rows : empty('No feedback tickets match the selected filters.')}`)}`;
+        ${message.render()}${isGov ? recordsPanel : html`<div class="feedback-layout">${form}${recordsPanel}</div>`}`;
     }
   };
 }

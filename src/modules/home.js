@@ -21,7 +21,7 @@ export function createHome(ctx) {
       host.innerHTML = html`<div class="hero"><h1>${copy[0]}</h1><p>${copy[1]}</p>
         <div class="actions">${(SHORTCUTS[s.role] || SHORTCUTS.RESIDENT).map(([view, label], index) => html`<a class="button${index === 0 ? ' primary' : ''}" href="#${view}" data-go="${view}">${label}</a>`)}</div></div>
         <p class="muted">${notices.length} notices available · ${notices.filter(n => n.status === 'Published').length} published</p>
-        ${latest ? html`<section class="card"><h2>Work overview</h2><p><strong>${latest.title}</strong><br>${latest.area} · ${status(latest.status)}</p><p>${latest.startDate} to ${latest.endDate}</p><p>${latest.impact}</p></section>` : ''}`;
+        ${latest ? html`<section class="home-overview"><h2>Work overview</h2><p><strong>${latest.title}</strong> · ${status(latest.status)}</p><p>${latest.area} · ${latest.startDate} to ${latest.endDate}</p><p>${latest.impact}</p></section>` : ''}`;
     }
   };
 }
