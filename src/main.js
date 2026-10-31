@@ -10,7 +10,7 @@ import { createNav } from './modules/nav.js';
 import { createEntry } from './modules/entry.js';
 import { createHome } from './modules/home.js';
 import { createNotices } from './modules/notices.js';
-import { createTraffic } from './modules/traffic.js';
+import { createTraffic } from './modules/traffic.js?v=traffic-layout-20261031';
 import { createFeedbackMvp } from './modules/feedback-mvp.js';
 import { createContractor } from './modules/contractor.js';
 import { createGov } from './modules/gov.js';
