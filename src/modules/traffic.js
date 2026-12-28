@@ -140,11 +140,9 @@ export function createTraffic(ctx) {
       host.innerHTML = html`${heading('Traffic & Map', 'Find work zones by corridor or status. Select a row or map marker to view travel advice.')}
         <div class="card filter-bar"><div class="filter-grid two-col">${field('Keyword Search', input('mapSearch', 'search', searchQuery, 'Search title, ID, corridor, or impact...'))}
         <label>Filter by Work Status<select id="mapStatusFilter">${options([['ALL', 'All Visible Statuses'], ...statuses], statusFilter)}</select></label></div></div>
-        <div class="traffic-layout">
-          <section class="card traffic-zones"><h2>Corridor Impact Zones <span>(${notices.length})</span></h2><div id="impactListHost" class="impact-list">${renderImpactListHtml(notices, s.selectedNoticeId)}</div><div id="selectedNotice" class="selected-note">${renderSelectedHtml(selected)}</div></section>
-          <div class="map-panel"><div id="mapCanvas" class="map-canvas"><div class="map-placeholder">${mapNote}</div></div>
-          <div class="map-actions"><button class="primary" data-map="load">${attempted ? 'Retry Map Loading' : 'Load Google Map'}</button><p>If the map SDK is offline or restricted, corridor advisories and route filters remain available.</p></div></div>
-        </div>`;
+        <div class="map-panel"><div id="mapCanvas" class="map-canvas"><div class="map-placeholder">${mapNote}</div></div>
+        <div class="map-actions"><button class="primary" data-map="load">${attempted ? 'Retry Map Loading' : 'Load Google Map'}</button><p>If the map SDK is offline or restricted, full corridor advisories and route filters remain available below.</p></div></div>
+        <section class="card"><h2>Corridor Impact Zones (${notices.length})</h2><div id="impactListHost" class="impact-list">${renderImpactListHtml(notices, s.selectedNoticeId)}</div><div id="selectedNotice" class="selected-note">${renderSelectedHtml(selected)}</div></section>`;
     },
     destroy() {
       if (provider) provider.destroy();

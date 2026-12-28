@@ -3,7 +3,7 @@ import { html, status } from '../ui/view.js';
 import { visibleNotices } from '../domain/access.js';
 const COPY = {
   RESIDENT: ['Construction updates for your daily route.', 'Browse approved notices, check traffic advisories and send feedback about access, noise or safety.'],
-  CONTRACTOR: ['Manage your organisation’s construction works.', 'Submit work declarations, attach PDF file details and request schedule changes.'],
+  CONTRACTOR: ['Manage your organisation’s construction works.', 'Submit work declarations, upload PDF reports and request schedule changes.'],
   GOV: ['Review works and community feedback.', 'Review work declarations, decide schedule changes and respond to feedback.']
 };
 const SHORTCUTS = {

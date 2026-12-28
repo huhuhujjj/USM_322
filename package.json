@@ -2,8 +2,31 @@
   "name": "mutiara-connect",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=24.11.0"
+  },
   "scripts": {
+    "start": "node --env-file-if-exists=.env server/server.mjs",
+    "test:server": "node tools/server-test.mjs",
     "check": "node tools/check.mjs",
-    "test": "node tools/test.mjs"
+    "test": "node tools/test.mjs",
+    "test:client": "node tools/client-test.mjs",
+    "test:auth": "node tools/auth-test.mjs",
+    "test:smtp": "node tools/smtp-test.mjs",
+    "test:scanner": "node tools/scanner-test.mjs",
+    "test:identity": "node tools/identity-test.mjs",
+    "test:events": "node tools/events-test.mjs",
+    "test:deployment": "node tools/deployment-test.mjs",
+    "test:review": "node tools/review-test.mjs",
+    "test:demo-signup": "node tools/demo-signup-test.mjs"
+  },
+  "dependencies": {
+    "jsqr": "1.4.0",
+    "nodemailer": "10.6.3",
+    "pdfkit": "0.21.0",
+    "qrcode": "1.5.4"
+  },
+  "devDependencies": {
+    "smtp-server": "3.21.9"
   }
 }

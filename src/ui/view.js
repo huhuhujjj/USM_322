@@ -29,7 +29,7 @@ export function input(id, type = 'text', value = '', placeholder = '', maxLength
   return html`<input id="${id}" type="${type}" value="${value}" placeholder="${placeholder}"${maxLength ? html` maxlength="${maxLength}"` : ''}>`;
 }
 export function pdfBadge(file, label = 'Application Report') {
-  return file?.name ? html`<p class="pdf-badge">${label}: <strong>${file.name}</strong> (${file.sizeKb || 320} KB)</p>` : '';
+  return file?.name ? html`<p class="pdf-badge">${label}: <strong>${file.name}</strong> (${file.sizeKb || 320} KB)${file.id ? html` <a href="/api/files/${file.id}">Download PDF</a>` : ' · Sample metadata only'}</p>` : '';
 }
 export function createMessage(store) {
   let text = '', level = 'ok';

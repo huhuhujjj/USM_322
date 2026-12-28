@@ -13,7 +13,8 @@ function walk(dir) {
 }
 
 let failed = 0;
-const files = walk(SRC).filter(f => !f.endsWith('main.js'));
+// Vendored jsQR is a browser UMD script, not an ES module; events-test verifies its decoder.
+const files = walk(SRC).filter(f => !f.endsWith('main.js') && !relative(SRC,f).replaceAll('\\','/').startsWith('vendor/'));
 
 for (const file of files) {
   try {

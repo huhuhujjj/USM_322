@@ -44,7 +44,7 @@ export function createNotices(ctx) {
       const statuses = [...new Set(base.map(n => n.status))];
       if (!statuses.includes(filters.status)) filters.status = 'ALL';
       const list = filterNotices(base, s.subscriptions, filters), selected = list.find(n => n.id === s.selectedNoticeId);
-      const showOwner = s.role !== ROLES.RESIDENT, canFollow = s.role !== ROLES.GOV;
+      const showOwner = s.role !== ROLES.RESIDENT, canFollow = s.entered !== false && s.role !== ROLES.GOV;
       const cards = list.map(n => html`<article class="notice${n.id === selected?.id ? ' is-selected' : ''}">
         <div class="notice-main"><h2>${n.title}</h2>
         <p><strong>Area:</strong> ${n.area} · <strong>Schedule:</strong> ${n.startDate} to ${n.endDate}</p>

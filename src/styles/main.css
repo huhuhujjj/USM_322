@@ -48,14 +48,6 @@ summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .detail dt {  font-weight: 700; }
 .detail dd {  margin: 0; }
 .map-canvas {  height: 380px; background: var(--bg); border-radius: 8px; overflow: hidden; display: grid; place-items: center; }
-.traffic-layout { display: grid; grid-template-columns: minmax(300px, .82fr) minmax(0, 1.38fr); gap: 16px; align-items: start; margin-top: 16px; }
-.traffic-layout > .card, .traffic-layout > .map-panel { margin: 0; min-width: 0; }
-.traffic-zones h2 span { color: var(--muted); font-size: 14px; font-weight: 400; }
-.traffic-zones .impact-list { max-height: 360px; overflow: auto; padding-right: 2px; }
-.traffic-zones .impact-list button { padding: 11px 12px; }
-.traffic-zones .selected-note { margin-top: 12px; border-left: 3px solid var(--yellow); border-radius: 4px; line-height: 1.55; }
-.traffic-layout .map-panel { padding: 14px; }
-.traffic-layout .map-canvas { height: 430px; }
 .map-placeholder {  max-width: 440px; text-align: center; color: var(--muted); padding: 24px; }
 .map-actions {  display: flex; align-items: center; gap: 15px; flex-wrap: wrap; margin-top: 14px; }
 .map-actions p {  margin: 0; color: var(--muted); font-size: 13px; }
@@ -71,9 +63,6 @@ footer {  padding: 20px; text-align: center; color: var(--muted); font-size: 13p
   .hero {  padding-top: 22px; }
   .detail dl {  grid-template-columns: 1fr; gap: 3px; }
   .detail dd {  margin-bottom: 10px; }
-  .traffic-layout { grid-template-columns: 1fr; }
-  .traffic-layout .map-canvas { height: 300px; }
-  .traffic-zones .impact-list { max-height: none; }
 }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {  outline: 2px solid var(--accent); outline-offset: 3px; }
 input::placeholder, textarea::placeholder {  color: var(--muted); opacity: 1; }
@@ -81,3 +70,7 @@ input::placeholder, textarea::placeholder {  color: var(--muted); opacity: 1; }
 .primary:hover {  background: var(--sky-hover); border-color: var(--accent); color: var(--text); }
 .danger {  color: #8e2631; border-color: #b9777f; }
 .card a:hover, .role-switch:hover {  text-decoration: underline; }
+
+@media print { .site-header,.role-bar,footer,button,.review-actions {display:none !important} .page-shell {max-width:none;margin:0;padding:0} details {display:block} .card {break-inside:avoid;box-shadow:none} }
+
+.mfa-qr {display:block;max-width:100%;height:auto} .secret-key, .mail-body {overflow-wrap:anywhere;white-space:pre-wrap} .form-card {max-width:100%}

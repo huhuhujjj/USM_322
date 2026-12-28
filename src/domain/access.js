@@ -1,4 +1,4 @@
-// Front-end role checks are for demonstration only; production systems must enforce these on the server.
+// Shared role rules: server/server.mjs applies these to authenticated accounts; the UI mirrors them.
 
 import { ROLES, CAPABILITIES, VIEWS_BY_ROLE, DEFAULT_VIEW_BY_ROLE } from './roles.js';
 
@@ -14,7 +14,7 @@ export const viewsFor = role => VIEWS_BY_ROLE[role] || VIEWS_BY_ROLE[ROLES.RESID
 
 export const defaultViewFor = role => DEFAULT_VIEW_BY_ROLE[role] || 'home';
 
-export const canOpenView = (role, view) => view === 'entry' || viewsFor(role).includes(view);
+export const canOpenView = (role, view) => view === 'entry' || view === 'public' || viewsFor(role).includes(view);
 
 // Community users see Published/Completed; Contractors also see their organisation's records; Authority sees all.
 export function visibleNotices(role, notices, actorId) {

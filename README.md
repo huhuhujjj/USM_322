@@ -1,75 +1,64 @@
 # Mutiara Connect
 
-A CMT322 front-end project for construction notices, traffic advisories and community feedback around the Penang LRT Mutiara Line. The interface uses sky blue, white and yellow. Records and locations are simulated coursework data.
+Full-stack CMT322 coursework application for Penang LRT community information and project-related events. The original construction notices, traffic advisories, contractor declarations, authority reviews and community feedback remain. Part B adds event publication, registration, QR e-passes, check-in, committee tasks, logistics and exportable analytics. Records and scenarios are simulated coursework data.
 
-## Run locally
+Live coursework site: https://mutiara-connect.corvuspack.com/#entry
 
-From the project directory:
+## Start locally
 
-```sh
-python -m http.server 8090 --bind 127.0.0.1
+Requires Node.js 24.11 or later and npm. No frontend build is required.
+
+```powershell
+npm ci
+Copy-Item .env.local.example .env
+node tools/setup-demo.mjs
+npm start
 ```
 
-Open http://127.0.0.1:8090/index.html. JavaScript modules require HTTP; opening index.html directly will not work.
+Open http://127.0.0.1:8100/index.html. On macOS/Linux, use `cp .env.local.example .env` in place of `Copy-Item`. Run the setup script only once per fresh data directory. It creates local demonstration users with newly generated passwords. Read the generated `data/local-accounts.txt`, `data/admin-account.txt` and `data/event-accounts.txt` on your computer. They are not included in this repository or the source ZIP. Local sample accounts do not reproduce the cloud website's accounts or passwords.
 
-No dependency installation or build step is needed. package.json declares the module type for Node-based checks.
+The server persists users, sessions, business records and PDF attachments in `data/mutiara.sqlite`. A static file server or GitHub Pages alone cannot run this backend. To reset a local demonstration, first back up the data directory and use a separate fresh DATA_DIR; do not overwrite the live cloud database.
 
-## Roles
+## Roles and workflows
 
-| Role | Features |
-|---|---|
-| Community User | Browse approved notices, filter by affected date, follow works and submit feedback. Covers residents, businesses, commuters and pedestrians. |
-| Contractor | Submit work declarations and schedule changes for the selected organisation. |
-| Authority | Review declarations and schedule changes, respond to feedback and view the audit log. |
+- Community User: browse approved notices and public events, submit private feedback, register for published events and obtain an e-pass.
+- Contractor: manage organization-scoped declarations and schedule changes. Appointed organization representatives and event leads manage event submission, teams and logistics.
+- Government Authority: review construction declarations and event publication, handle feedback and export reports.
+- Staff / Committee: sign in with an existing account and accept an event invitation. Check-in permissions are assigned for that event.
+- System Administrator: review identity proof and approve requested account roles, separate from government publication decisions.
 
-Roles are selected in the browser. There are no authenticated accounts or server-side access controls. The internal RESIDENT role identifier is retained for compatibility with existing saved records.
+Selecting an entrance never grants a role. The backend enforces account roles, organization ownership and event membership independently of browser navigation. Home is removed from logged-in navigation while the main entry page remains available.
 
-## Notices and feedback
+## Services and current limits
 
-Affected on Date includes both the start and end dates. Completed works use actualEnd when recorded, otherwise endDate. Date, keyword, status and Following only filters combine with AND; Reset Filters clears them together. Role visibility applies before filtering.
+- Sessions use an opaque cookie, SQLite persistence, CSRF/Origin checks and an inactivity timeout. Optional authenticator TOTP MFA includes one-use recovery codes.
+- PDF uploads require ClamAV with current signatures. Missing or failing antivirus rejects uploads; test doubles are restricted to tests.
+- Real email sending is disabled on the current coursework deployment. Mail-free community signup is enabled there. Email verification, emailed password reset and the verified-email prerequisite for a new identity-upgrade application need a configured mail provider. Local SMTP regression tests do not enable real external delivery.
+- The Google Maps browser key has been removed from this source upload. The live site's existing key is unchanged. Configure an authorized, origin/API-restricted key in `src/config/app.js` for a separate deployment; the traffic advisory list remains usable without it.
+- Customer UAT, physical-device QR camera testing and comprehensive multi-browser testing are not claimed complete.
 
-Feedback records are shared by all demo roles in the current browser. The list includes sample and locally submitted tickets. It is not private to one user and does not synchronize across browsers or devices.
+## Verification
 
-## Appearance
-
-Sky blue navigation and primary actions, white content panels, and yellow notices and pending states. Google Maps retains its original colors.
-
-## Code size
-
-The runtime HTML, CSS and JavaScript total 1416 physical lines, including blank lines and comments. Test tools add 248 lines; package.json and .gitignore add 15, for 1679 lines including tools and configuration. See [the file-by-file count](docs/CODE_SIZE.md) for the counting scope. CSS uses one component rule per line; repeated screen elements share escaped templates in src/ui/view.js.
-
-## Checks
-
-```sh
-node tools/check.mjs
-node tools/test.mjs
+```powershell
+npm run check
+npm test
+npm run test:client
+npm run test:server
+npm run test:auth
+npm run test:identity
+npm run test:events
+npm run test:deployment
+npm run test:review
+npm run test:demo-signup
+npm run test:smtp
+# Requires a real installed scanner and current definitions:
+npm run test:scanner
 ```
 
-The module check excludes main.js because it requires a browser. Functional tests cover date filters, permissions, declarations, feedback, stored-role compatibility and PDF metadata. Browser checks and their limits are recorded in [the test report](docs/TEST_REPORT.md).
+The ordinary integration suites create disposable test databases and accounts. Source verification recorded 29 module checks and 201 passing assertions across the non-scanner suites. The standalone scanner suite was not run on the Windows verification host; separate real-engine cloud checks accepted a clean PDF and rejected the EICAR test fixture. These are developer checks, not client UAT or sustained-load evidence.
 
-## File guide
+## Deployment and source delivery
 
-| Location | Contents |
-|---|---|
-| index.html | Browser entry point. |
-| src/main.js | Application setup and screen updates. |
-| src/config/ | Map configuration. |
-| src/core/ | Event bus, state store and shared utilities. |
-| src/data/ | Sample records and localStorage persistence. |
-| src/domain/ | Permissions, validation, workflow and actions. |
-| src/ui/ | Shared templates, layout and event handlers. |
-| src/modules/ | Community, contractor and authority screens. |
-| src/styles/ | Theme, layout and component styles. |
-| tools/ | Module checks and functional tests; not loaded by the browser. |
-| docs/ | Project introduction, technical notes, test report and line counts. |
-| docs/screenshots/ | Current notice-filter and shared-feedback screenshots. |
-| package.json | Module type and check commands; no installed dependencies. |
-| .gitignore | Keeps local dependencies, environment files and logs out of Git. |
+See [deployment notes](docs/DEPLOYMENT.md). Current hosting uses an Alibaba Cloud VM with Node.js, persistent SQLite, local ClamAV and a Cloudflare Tunnel connector. The Dockerfile is an optional alternative and is not the live server's runtime.
 
-Keep working files under src/, checks under tools/, and supporting material under docs/. Temporary files and previous releases do not belong in the project folder.
-
-## Limits
-
-Records stay in this browser's localStorage. PDF attachments retain names and sizes only; contents are not uploaded, read or stored. Authority report summaries use the entered work details. Google Maps needs a valid API key and network access; the traffic list also works without the map.
-
-See the [project introduction](docs/MUTIARA_PROJECT_INTRO.md) and [technical report](docs/MUTIARA_TECHNICAL_REPORT.md).
+`322demo.zip` contains the same sanitized project source in a `322demo/` folder. Database files, installed dependencies, generated account/password files, private environment configuration, MFA keys, tunnel credentials and the Google Maps key are excluded. Reports and presentation drafts are not part of this source delivery. The existing private repository visibility is preserved.

@@ -101,20 +101,21 @@ test('Community User label and audience preserve the stored role identifier', ()
 });
 test('Community User role bar does not duplicate its label', () => {
   const { store } = fixture();
+  store.set({ entered: true });
   const host = {};
   createRoleBar({ store, slots: { rolebar: host } }).render();
   assert.equal((host.innerHTML.match(/Community User/g) || []).length, 1);
 });
-test('both public and authority feedback screens explain shared browser-local records', () => {
+test('feedback screens explain server persistence and user ownership', () => {
   const { store } = fixture();
   for (const role of [ROLES.RESIDENT, ROLES.GOV]) {
     store.set({ role });
     const host = {};
     createFeedbackMvp({ store, slots: { feedback: host } }).render();
-    assert.ok(host.innerHTML.includes('Shared demo feedback records:'));
-    assert.ok(host.innerHTML.includes('not a private list of your own feedback'));
-    assert.ok(host.innerHTML.includes('not synchronized across browsers or devices'));
-    assert.ok(host.innerHTML.includes('Shared Demo Feedback'));
+    assert.ok(host.innerHTML.includes('Signed-in community users see their own submitted feedback.'));
+    assert.ok(host.innerHTML.includes('Authorities can review the full queue.'));
+    assert.ok(host.innerHTML.includes('Records are saved to the server database.'));
+    assert.ok(host.innerHTML.includes(role === ROLES.GOV ? 'Authority Feedback Queue' : 'My Feedback Records'));
     assert.equal(host.innerHTML.includes('Urban Resident'), false);
   }
 });

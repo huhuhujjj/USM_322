@@ -1,6 +1,15 @@
 node_modules/
+/data/
+/work/
 .env
 .env.*
+!.env.example
+!.env.local.example
+*.sqlite*
+*.db
 *.log
+*.pem
+*.key
+.mfa-key
 __pycache__/
 .DS_Store

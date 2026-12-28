@@ -1,0 +1,19 @@
+.event-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-block:1rem}
+.event-filter,.event-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.event-filter{grid-template-columns:2fr 1fr 1fr}
+.event-filter label,.event-form label{min-width:0}
+.event-list-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,260px);gap:1.5rem;align-items:start}
+.event-list-row h2,.event-record h3{overflow-wrap:anywhere}
+.event-list-row details{margin-block:.75rem}
+.event-list-row summary{cursor:pointer;font-weight:600;text-underline-offset:.2em}
+.event-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-block:1.25rem}
+.event-facts dt{font-weight:700;font-size:.85rem}.event-facts dd{margin:.3rem 0;overflow-wrap:anywhere}
+.event-metrics{display:flex;flex-wrap:wrap;gap:1.5rem 2rem;margin-block:1.5rem}.event-metrics dt{font-size:.85rem}.event-metrics dd{font-weight:700;font-size:1.6rem;margin:.3rem 0;font-variant-numeric:tabular-nums}
+.event-record{padding-block:1.25rem;border-top:1px solid var(--line,#cbd9e1)}.event-record:first-of-type{margin-top:1rem}.event-record h3{font-size:1.05rem}
+.event-inline-form{display:flex;flex-wrap:wrap;align-items:end;gap:.75rem;margin-block:.8rem}.event-inline-form label{min-width:150px;flex:1}.event-inline-form button{margin-bottom:0}
+.event-pass img{display:block;max-width:100%;height:auto;margin-block:1rem}.event-pass details{margin-block:1rem}.event-pass code{overflow-wrap:anywhere}
+.event-table-wrap{overflow-x:auto;margin-block:1rem}.event-table{width:100%;border-collapse:collapse;text-align:left}.event-table th,.event-table td{padding:.8rem;border-bottom:1px solid var(--line,#cbd9e1);vertical-align:top}.event-table th{font-weight:700}
+.event-scanner{display:block;width:min(100%,480px);max-height:360px;background:#eaf3f8;margin-block:1rem}.event-scanner:not([src]){min-height:0}
+.event-scanner[hidden]{display:none}
+@media(max-width:720px){.event-filter,.event-form-grid,.event-list-row,.event-facts{grid-template-columns:1fr}.event-metrics{gap:1rem}.event-list-row{gap:.25rem}.event-actions>*{max-width:100%}.event-table th,.event-table td{padding:.55rem}.event-inline-form label{min-width:0;width:100%}}
+@media print{.event-actions,.event-filter,.event-inline-form,.event-scanner,[data-event-form]{display:none!important}.event-table-wrap{overflow:visible}.event-list-row{display:block}}

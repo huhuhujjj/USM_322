@@ -49,7 +49,7 @@ export function createDeclaration(input, ownerId) {
 export function validateChangeRequest(notice, input) {
   if (!notice) return { ok: false, errors: ['The referenced work record does not exist.'] };
   if (notice.status !== 'Published') return { ok: false, errors: ['Only published works can raise a schedule change request.'] };
-  if (!CHANGE_KINDS[input.kind]) return { ok: false, errors: ['Please choose a valid change type.'] };
+  if (!Object.prototype.hasOwnProperty.call(CHANGE_KINDS, input.kind)) return { ok: false, errors: ['Please choose a valid change type.'] };
   if (!input.newEnd) return { ok: false, errors: ['Please provide the new planned end date.'] };
   if (!input.reason || input.reason.trim().length < 10) return { ok: false, errors: ['Please provide a reason of at least 10 characters.'] };
 
